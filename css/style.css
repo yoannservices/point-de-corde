@@ -236,3 +236,8 @@ body > div[aria-hidden="true"] svg path { fill: var(--ink) !important; }
 .menu button, .menu button.play, #pause-btn { font-weight: 400; letter-spacing: .03em; }
 .hud .big, .gear, .spd b, .hud-tr .timer { font-weight: 300; }
 .hud-tl, .hud-tr, .hud-bc, .hud-radio, .hud-tower, .hud-bl, .hud-map { backdrop-filter: blur(10px); }
+
+/* ---------- 2026-12-11 : affichage en jeu allégé ---------- */
+.hud-tower,.hud .adapt,.hud-tr .small:last-child,.hud-tl .small,.badges span:not(.on):not(.rdy),.pedals,.hud-bc>.small{display:none!important}
+.hud-tl,.hud-tr,.hud-bc,.hud-bl,.hud-map,.hud-radio{background:rgba(10,12,16,.55)!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px}
+.hud-bl{transform:scale(.78);transform-origin:left bottom;opacity:.85}
