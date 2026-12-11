@@ -32,25 +32,6 @@
     return out + '</svg>';
   }
 
-  // Courbe de télémétrie d'exemple (illustrative, pas une donnée réelle)
-  function telemetryCurve(parent) {
-    const wrap = el('div', 'curve', parent), c = el('canvas', '', wrap); c.width = 640; c.height = 240;
-    const g = c.getContext('2d'), W = c.width, H = c.height;
-    g.clearRect(0, 0, W, H);
-    g.strokeStyle = 'rgba(236,231,220,.09)'; g.lineWidth = 1;
-    for (let y = 40; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
-    for (let x = 0; x < W; x += 160) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
-    g.beginPath();
-    for (let x = 0; x <= W; x += 2) {
-      const u = x / W, v = 0.58 + 0.28 * Math.cos(u * Math.PI * 6) + (u > 0.12 && u < 0.2 ? -0.22 : 0) + (u > 0.6 && u < 0.66 ? -0.18 : 0);
-      const y = H - 16 - Math.max(0.05, Math.min(1, v)) * (H - 36);
-      x ? g.lineTo(x, y) : g.moveTo(x, y);
-    }
-    g.strokeStyle = '#ece7dc'; g.lineWidth = 2; g.stroke();
-    el('div', 'cap', wrap, 'Vitesse · exemple illustratif, pas une donnée de session');
-    return wrap;
-  }
-
   A.Menus = {
     init(container, app) {
       this.app = app; this.root = el('div', 'menu', container); this.root.style.display = 'none';
@@ -152,11 +133,12 @@
     _track() { return A.TRACK_DEFS.find(d => d.id === this.app.set.track) || A.TRACK_DEFS[0]; },
 
     main() {
-      const body = this._screen('Point de Corde', "Poste d'ingénieur · choisis la session", 'home');
+      const body = this._screen('Point de Corde', '', 'home');
       this.root.firstChild.classList.add('home'); document.body.classList.add('home');
+      this.root.querySelector('h1').insertAdjacentHTML('afterbegin', '<small class="genre" style="display:block">Formule 1</small>');
       const ch = A.Champ.state(), done = ch && A.Champ.finished(), def = this._track();
       const fig = el('figure', 'circuit', body);
-      fig.innerHTML = trackSvg(def, 'tk-svg', true) + `<figcaption><b>${esc(def.name)}</b><span>${esc(def.country)} · S1 S2 S3 en trait fin</span></figcaption>`;
+      fig.innerHTML = trackSvg(def, 'tk-svg', true) + `<figcaption><b>${esc(def.name)}</b><span>${esc(def.country)}</span></figcaption>`;
       const side = el('aside', 'side', body);
       el('h2', '', side, 'Mode de session');
       const modes = [
@@ -172,8 +154,6 @@
         i.onchange = () => { this._mode = k; };
         const t = el('span', '', l, n); el('small', '', t, d);
       });
-      el('h2', '', side, 'Télémétrie');
-      telemetryCurve(side);
       const foot = this._foot;
       this._btn(foot, 'Réglages & audio', () => this.settings(), 'alt');
       this._btn(foot, 'Records', () => this.records(), 'alt');

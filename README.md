@@ -1,4 +1,4 @@
-# Point de Corde
+# Formule 1 – Point de Corde
 
 (ancien nom : Apex GP, renommé le 2026-12-02)
 
@@ -21,7 +21,7 @@ Z gaz · S frein · Q / D tourner (flèches aussi) · Espace DRS · E / Maj mont
 
 ## Lancer
 
-Lancer : depuis `web/`, `npx --yes http-server . -p 5180 -c-1 -o`, puis http://localhost:5180/loisirs/point-de-corde/ (configuration `site` de `web/.claude/launch.json`).
+Lancer : depuis `web/`, `npx --yes http-server . -p 5180 -c-1 -o`, puis http://localhost:5180/loisirs/formule-1-point-de-corde/ (configuration `site` de `web/.claude/launch.json`).
 
 Le double-clic sur `index.html` (Chrome ou Edge) marche aussi.
 
@@ -42,7 +42,7 @@ Un fichier par système dans `src/`, tous attachés à `globalThis.AGP`. L'ordre
 
 ## À savoir
 
-Moto GP (`loisirs/genou-a-terre/`) reprend cette structure avec une moto.
+Moto GP (`loisirs/moto-gp-genou-a-terre/`) reprend cette structure avec une moto.
 
 ## Évitement des contacts (IA)
 
@@ -59,3 +59,7 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
   - aileron avant : z > 2,4 et y < 0,45 ; aileron arrière : z < −2,8 et y > 0,35.
   Ces pièces disparaissent ou deviennent des débris selon les dégâts. Les roues du modèle ne tournent pas.
 - **Caméras (C, `src/camera.js`)** : `chase`, `cockpit` (œil `m.head` à (0 ; 0,85 ; 0,05) + 0,1 m), `tcam`, `tv` ; V = regarder derrière.
+
+
+## Interface (2026-12-11)
+Thème sombre, calme et élégant (nuit bleutée, ivoire, accent champagne, Jost fin), sans cadres ni fausse télémétrie.

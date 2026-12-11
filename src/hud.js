@@ -75,7 +75,7 @@
       while (this.toasts.children.length > 4) this.toasts.removeChild(this.toasts.firstChild);
     }
 
-    radioSay(text, q) { this.radio.style.display = 'block'; put(this.radioTxt, '📻 ' + text); this.radioQ.style.display = q ? 'block' : 'none'; }
+    radioSay(text, q) { this.radio.style.display = 'block'; put(this.radioTxt, text); this.radioQ.style.display = q ? 'block' : 'none'; }
     radioClear() { this.radio.style.display = 'none'; }
 
     // événements de course destinés à l'affichage
@@ -124,10 +124,10 @@
       put(this.best, 'Meilleur ' + (c.best ? A.fmt(c.best) : '--'));
       this.secEl.forEach((e, i) => {
         const t = this.secT[i]; put(e, t ? t.toFixed(1) : 'S' + (i + 1));
-        e.style.background = this.secCol[i] ? SEC[this.secCol[i]] : i === c.secIdx ? 'rgba(255,255,255,.28)' : 'rgba(255,255,255,.1)'; e.style.color = this.secCol[i] === 'yellow' ? '#111' : '#fff';
+        e.style.background = this.secCol[i] ? SEC[this.secCol[i]] : i === c.secIdx ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.07)'; e.style.color = this.secCol[i] ? '#111419' : '#e9e4da';
       });
       const dl = ex.delta;
-      put(this.delta, dl == null ? '' : (dl > 0 ? '+' : '−') + Math.abs(dl).toFixed(2)); this.delta.style.color = dl > 0 ? '#ff5a4a' : '#3ddc5a';
+      put(this.delta, dl == null ? '' : (dl > 0 ? '+' : '−') + Math.abs(dl).toFixed(2)); this.delta.style.color = dl > 0 ? '#e08a7c' : '#8fc4a0';
       const ad = race.adaptive;
       put(this.adapt, ad && ad.on ? `IA ${ad.label} ${ad.dir > 0 ? '▲' : ad.dir < 0 ? '▼' : '●'} ${ad.delta >= 0 ? '+' : ''}${ad.delta.toFixed(1)}` : '');
       put(this.cam, 'Caméra : ' + ex.rig.label);
@@ -135,7 +135,7 @@
       // vitesse, rapport, régime
       put(this.kmh, Math.round(c.kmh)); put(this.gear, c.u < -0.5 ? 'R' : c.gear);
       const f = clamp((c.rpm - 4200) / 8800, 0, 1);
-      this.led.forEach((l, i) => { const on = f > 0.3 + i * 0.047; l.style.background = on ? (i < 6 ? '#3ddc5a' : i < 11 ? '#ff3b2f' : '#3aa0ff') : '#222'; l.style.opacity = f > 0.97 && Math.floor(race.clock * 14) % 2 ? 0.3 : 1; });
+      this.led.forEach((l, i) => { const on = f > 0.3 + i * 0.047; l.style.background = on ? (i < 6 ? '#3ddc5a' : i < 11 ? '#ff3b2f' : '#3aa0ff') : '#2b313b'; l.style.opacity = f > 0.97 && Math.floor(race.clock * 14) % 2 ? 0.3 : 1; });
       this.thrI.style.height = Math.round(c.in.thr * 100) + '%'; this.brkI.style.height = Math.round(c.in.brk * 100) + '%';
       this.bDrs.className = c.drsOpen ? 'on' : c.drsOk ? 'rdy' : ''; this.bLim.className = c.limiter ? 'on' : ''; this.bEco.className = c.fuelSave ? 'on' : '';
       this.bPit.className = c.pit.state ? 'on' : c.pit.want ? 'rdy' : ''; put(this.bPit, c.pit.want && !c.pit.state ? 'STAND ' + c.pit.tire : 'STAND');
@@ -172,7 +172,7 @@
         put(r.g, c === lead ? (race.laps === Infinity ? '' : 'T' + clamp(c.lap, 1, race.laps)) : c.dnf ? 'DNF' : c.finished ? 'FIN' : down > 0 ? '+' + down + ' T' : '+' + race.gap(c, lead).toFixed(1));
         put(r.t, c.pit.state ? 'PIT' : c.compound);
         r.row.className = 'trow' + (c === me ? ' me' : '') + (c.dnf ? ' dnf' : '');
-        r.t.style.color = c.pit.state ? '#ffb020' : hex(A.COMPOUNDS[c.compound].color);
+        r.t.style.color = c.pit.state ? '#d9b36c' : '';
       });
     }
 
